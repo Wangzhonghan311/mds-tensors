@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\wt}{\widetilde}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\papername}{Coherent sums of pairwise resources for half-rate linear MDS tensors}
+\newcommand{\byline}{Zhonghan Wang}
+\hypersetup{pdftitle={\papername},pdfauthor={\byline}}
+\title{\bfseries\LARGE Coherent sums of pairwise resources\\for half-rate linear MDS tensors}
+\author{\byline}
+\date{December 17, 2026 \quad$\cdot$\quad Preprint v1.0.0}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the cost of preparing a code tensor by a sum of local linear images of pairwise diagonal tensors. A branch pays the sum of its logarithmic edge dimensions. We charge the most expensive branch and allow subexponentially many branches in the number of copies. For a linear $[m,m/2]$ MDS code, fixing the edge dimensions across branches costs $m-1$ in units of the logarithmic local dimension. Allowing the dimensions to vary gives a cost between a Gaussian order statistic and $\sqrt{\binom m2}$ at every fixed positive fidelity threshold. The ratio to the fixed cost tends to $1/\sqrt2$ as even $m$ grows. The lower bound uses the boundary flux and spectral results of OpenAI's preprint on arithmetic tensor geometry. We extend the shared-label correlation argument to these code tensors by a dual-code check at every lattice junction. The upper bound uses exact restriction via spectral comparison from the same preprint. Neither model charges for conditioning of local maps.
+\end{abstract}
+
+\section{The resource and the bounds}
+An edge of dimension $d$ between parties $i,j$ carries $\sum_{a=1}^d e_a\otimes e_a$ with trivial factors elsewhere. A branch starts with a tensor product of these edges on $m$ parties and applies one arbitrary complex linear map per party to its incident factors. Missing edges have dimension one. All logarithms are binary. For a sum $X$ of $L$ branches with a common output format put
+\[
+ B=\max_{1\le u\le L}\sum_{i<j}\log d_{ij}^{(u)},\qquad
+ F(X,T)=\frac{|\langle X,T\rangle|^2}{\|X\|_F^2\|T\|_F^2}
+ \quad (X,T\ne0).
+\]
+The norm is Frobenius and the inner product is Hermitian. The sum is at the level of amplitudes. Coefficients can be absorbed into the maps. We impose no physical success probability, communication or norm constraint.
+
+Let $m=2r\ge2$, let $q$ be a prime power and let $C\subseteq\F_q^m$ be a linear code of dimension $r$ whose projection onto any $r$ positions is bijective. Set
+\[
+ Y=\sum_{z\in C}\bigotimes_{i=1}^m e_{z_i}.
+\]
+For $n$ copies group the factors by party, so $D=q^n$ is the local dimension. Fix $0<F_0\le1$. Define $c(C,F_0)$ as the infimum of $\limsup_{n\to\infty} B_n/(n\log q)$ over sequences with $\log L_n=o(n)$ and $F(X_n,Y^{\otimes n})\ge F_0$. Define $c_{\rm fix}$ in the same way with dimensions independent of the branch for each $n$. The local maps may still vary.
+
+For independent standard real Gaussians ordered as $G_{(1)}\ge\cdots\ge G_{(m)}$ write
+\[
+ W_m=\sqrt\pi\,\E\sum_{i=1}^r G_{(i)},\qquad
+ \Delta_m=\sqrt\pi\,\E G_{(1)},\qquad p=\binom m2 .
+\]
+\begin{theorem}\label{main}
+Subject to the spectral and boundary results of \cite{atg} listed in Section~\ref{inputs}, every such code satisfies
+\[
+ c_{\rm fix}(C,F_0)=m-1,\qquad W_m\le c(C,F_0)\le\sqrt p .
+\]
+For any choice of these codes as even $m$ increases, the ratio $c/c_{\rm fix}$ converges to $1/\sqrt2$. The field may vary with $m$, and the copy limit is taken first.
+\end{theorem}
+Examples exist at every even length. Evaluate polynomials of degree below $r$ at $m$ distinct points of a field of size at least $m$. Interpolation gives the required projections.
+
+\begin{theorem}\label{finite}
+Under the same inputs, for any finite $n$ and any such sum of positive fidelity $F=F(X,Y^{\otimes n})$,
+\begin{equation}\label{finiteeq}
+ B+\Delta_m\log(L/F)\ \ge\ W_m n\log q .
+\end{equation}
+Consequently a deficit $B\le W_m n\log q-\delta n$ forces $F\le L\,2^{-\delta n/\Delta_m}$ for every $\delta>0$.
+\end{theorem}
+
+\paragraph{Relation to previous work.}
+Appendix A of \cite{atg} evaluates abelian code tensors on ordinary flats. Its correlation theorem addresses products of shared labels. These are different tasks when the approximating tensor need only have positive overlap with a code. Diao \cite{diao} relates spectral evaluation of stabilizer states to evaluation of codes and studies sum obstructions. Zhou \cite{zhou} develops geometric median and fractional matching capacity formulas. We use a center estimate for the upper bound. Feng \cite{feng} studies approximation with two crossing pairings in a memory retrieval problem. Here different branches may use different capacities on all edges. We adapt the lattice construction of \cite{atg} to a half-rate MDS target and prove a finite fidelity penalty. We make no claim about general stabilizer states or nonlinear codes.
+
+\paragraph{Fixed capacities.}
+Across every balanced cut the target is a permutation matrix of order $D^r$. For a uniformly chosen balanced cut, an edge crosses with probability $m/(2(m-1))=:\alpha$. If the dimensions are fixed across branches, some one cut has crossing log-capacity at most $\alpha B$. Matrix rank there is at most $L2^{\alpha B}$ for the sum. Projection onto its column space captures at most a fraction $L2^{\alpha B}/D^r$ of the target's squared norm because the singular values are equal. Cauchy--Schwarz bounds $F$ by that fraction. Taking the copy limit gives $r/\alpha=m-1$. Conversely a star of $m-1$ edges of dimension $D$ realizes any tensor of this format by putting its coefficients into the center map. This proves the fixed claim. With varying capacities a cheap cut for one branch can be expensive for another.
+
+\section{Spectral inputs and placement}\label{inputs}
+Here are the precise ingredients taken from \cite{atg}. They are assumptions of this note. Write $A\preceq B$ when $A$ is obtained from $B$ by party-local linear maps. An ordinary spectral point $\varphi$ is normalized on common diagonals, additive on direct sums, multiplicative on products and monotone under restriction. On finite placements we use logarithmic spectral values $H$ with the scaling convention of \cite{atg}, so a binary wire has value its endpoint distance. Coincident legs are grouped. A sum of $K$ tensors on points $P$ has value at most the largest summand value plus $\delta(P)\log K$, where $\delta(P)$ is the binary common diagonal value. It is bounded by any connecting tree length. Zero terms may be dropped.
+
+\begin{itemize}
+\item We use spectral comparison and scalar extension, spectral geometry and the squared midpoint inequality. Strict inequality $\varphi(A)<\varphi(B)$ at every ordinary point implies $A^{\otimes t}\preceq \bigoplus_{1}^{K} B^{\otimes t}$ for all positive $t$ with a fixed finite $K$. The spectral metric quotient admits a complete geodesic CAT(0) spectral extension.
+\item We use the flat diagonal law, existence of modular spectral flats in every dimension and the ordinary flat systems of \cite{atg}. On the whole Euclidean flat,
+$\delta(P)=\Delta(P)=\sqrt{2\pi}\,\E\max_{x\in P}G\cdot x$ for a standard Gaussian vector $G$. Write $\PP_d(Z)$ for the supremum of ordinary values at the specified placement over systems on the whole $d$-flat.
+\item A uniform bound tests all nonexpansive images into complete ordinary spectral spaces. Network contraction adds the factor bounds by extension of nonexpansive maps. Transporting a dimension-$u$ index costs at most its displacement times $\log u$. By the wire testing lemma, given $a=\PP_d(Z)$ and $\eta>0$ one can adjoin finitely many binary wires $P$ on a finite enlarged set $U$ so that $Z\otimes P$ has uniform bound $a+\eta+w_P$, with $w_P$ their Euclidean total length.
+\item We use the absolute-error case of the boundary flux lemma. At scale $N$ use fixed finitely many terminals and direction chambers, with $O(N)$ leg bits. For each chamber let a specified set of input legs project the support of a nonzero $0,\pm1$ tensor bijectively onto all input words. A tensor within entrywise error $2^{-\omega(N)}$ of it and of uniform bound $M\ge0$ satisfies
+\[
+ M\ge\int\sum_{j\ {\rm input\ at}\ g}(\log u_j)\,z_j\cdot g\,d\sigma(g)-o(N).
+\]
+Here $u_j,z_j$ are leg dimensions and positions. For positively homogeneous degree-one functions the spherical integral is $\sqrt{2\pi}$ times the standard Gaussian expectation.
+\end{itemize}
+Use $x_i=e_i/\sqrt2$ in $\R^m$ and $S=\{x_i\}$. All pair distances equal one and $\Delta(S)=\Delta_m$. Hence $\PP_m(X)\le B+\Delta_m\log L$ for our branch sum.
+
+\section{Approximation of a code block}
+Bundle $b\ge1$ copies into one block $T=Y^{\otimes b}$, of alphabet size $Q=q^b$. All code constraints act copy by copy.
+\begin{lemma}\label{approx}
+Suppose $\|T-Z\|_F\le\epsilon\|T\|_F$ for $0<\epsilon<1/3$ and choose $\log(1+3\epsilon)<l<1$. Then
+\[
+ W_m\log Q\le \PP_m(Z)+l(m-1)\log Q+(m-1).
+\]
+\end{lemma}
+\begin{proof}
+Hold $b,Z,\epsilon,l$ fixed. Since $\epsilon<1$, $Z\ne0$. Restricting to a nonzero entry gives $H(Z)\ge0$. Put $a=\PP_m(Z)$ and choose probes $P$ for slack $\eta>0$ as above. The star construction gives $(T-Z)\otimes P$ uniform bound $(m-1)\log Q+w_P$. We may omit any zero correction. Each probe is a binary repetition code. For a component of length $2h$ and alphabet size $u$, a check uses its dual code. For the bundled component take the product of the individual duals. Any $h$ positions determine a dual word, since a dual word vanishing there pairs to zero against arbitrary symbols on the complement by primal surjectivity. The size $u^h$ gives bijectivity. For a binary probe the dual is again repetition.
+
+\paragraph{Box and common boundary.}
+Let $s=|U|$, let $f_x$ be the coordinate vectors of $\mathbb Z^s$ indexed by $x\in U$, and let $\pi f_x=x$. At every $o\in\{0,\ldots,R-1\}^s$ place one copy of $T\otimes P$, its port $x$ at $\pi(o+f_x)/R$. For each component separately, at each distinct incident $y=o+f_x$ place a dual check with all ports at $\pi(y)/R$. Connect slot $x$ to the block at $y-f_x$ if present, and otherwise leave it external. Keep lattice labels distinct even when their Euclidean images coincide. On each inner edge independently translate the check symbol by a uniform alphabet group element and weight that edge by an independent random sign for its untranslated symbol. The signs for different symbols are independent. Freeze these choices across the ideal and all correction terms.
+
+Off the hyperplanes of equal projections, at each block take the $h$ highest projected ports of the component as inputs. At checks use the low half as inputs. If $j$ is low and $i$ high, the block at $y-f_j$ has strictly higher center projection than that at $y-f_i$. Thus a check can run after all supplying blocks and before all consuming blocks in decreasing center order. Missing low inputs are supplied externally. More explicitly, the mass given by the sum of low coordinates increases by one along a low step and stays constant along a high step. In increasing mass, process checks before blocks of equal mass. This order works separately for every component. The translations are invertible. Local unique completion now gives exactly one full assignment for every external input. The resulting coefficient is a sign, with all other outputs zero. No sign or translation depends on the direction, so all chambers read the same tensor.
+
+\paragraph{Scale and flux.}
+Use $t=R^3$ disjoint replicas, $N=tR^{s-1}$ and $V=tR^s=RN$ blocks. For each component let $M$ count its checks in one box. One translated box contributes $R^s$ points. Each additional translated box contributes at most $2R^{s-1}$ points beyond the first, by looking at the two affected coordinates. Thus $M-R^s=O(R^{s-1})$. For every port precisely $M-R^s$ slots are external. With sums over components, put
+\[
+ A=t\sum h(M-R^s)\log u=O(N).
+\]
+The inputs have $A$ bits and all external legs $2A$ bits.
+
+In a fixed direction the input sum for one box and component is
+\[
+ \frac{\log u}{R}\left(
+ h\sum_{y\ {\rm check}}\pi(y)\cdot g-
+ \sum_o\sum_{x\ {\rm low}}(\pi(o)+x)\cdot g\right).
+\]
+The center terms integrate to zero. Subtracting the low sum leaves the high sum after integration, since the sum over all ports is linear. The top $r$ projections on $S$ therefore contribute $W_m\log Q$ per unscaled block. Each probe contributes its length by the two-point formula. After scaling and replication the flux is exactly $N(W_m\log Q+w_P)$.
+
+\paragraph{Absolute error on one choice of wires.}
+Expand each code block as $Z+(T-Z)$, retaining terms with at most $lV$ corrections. For any one term let $B_v$ denote all its block and check tensors, including probes, and let $D_e$ be the inner edge dimensions. The mean squared Frobenius norm of its contraction is
+\[
+ \frac{\prod_v\|B_v\|_F^2}{\prod_e D_e}.
+\]
+Indeed the squared norm pairs equal outer words. Distinct inner assignments on the check side differ on some edge and have zero cross expectation over its signs. On a diagonal term the independent translations make the block-side symbols independent uniform symbols for each fixed check-side assignment. Summing over inner and outer check slots now gives the remaining check norms. This reasoning uses complex conjugation in the second factor.
+
+Each ideal component block and check has squared norm $u^h$, while each block supplies $2h$ inner edges. The ideal quotient is $2^A$. With $j$ corrections the root mean square is at most $2^{A/2}(1+\epsilon)^{V-j}\epsilon^j$. The triangle inequality in the Hilbert space of random tensors bounds the discarded sum in root mean square by
+\[
+ 2^{A/2}\sum_{j>lV}\binom Vj(1+\epsilon)^{V-j}\epsilon^j
+ \ \le\ 2^{A/2-lV}(1+3\epsilon)^V=2^{-\omega(N)} .
+\]
+The inequality inserts the factor $2^{j-lV}$ in each discarded term. Since $A=O(N)$ and $V/N=R$, some fixed joint choice achieves this bound in Frobenius norm and hence entrywise. The ideal boundary remains readable for that choice.
+
+\paragraph{Charging the retained tensor.}
+First prescribe the count of corrections at each of the $R^s$ centers. For count $j_o$ the sum over the $\binom{t}{j_o}$ placements can be done at that center before contraction. Pull out the common probe factors, then apply the sum inequality on the code ports only. On any nonexpansive image their tree length is at most $(m-1)/R$. There are at most $2^t$ placements. Indeed, for placement terms $C_i$, common probes $P_o$ and code positions $S_o$ in this image, $H(A\otimes B)=H(A)+H(B)$ gives
+\[
+ H\left((\textstyle\sum_i C_i)\otimes P_o\right)
+ \le \max_i H(C_i\otimes P_o)+\delta(S_o)\log\binom{t}{j_o}.
+\]
+Thus adding back the probes, using the two block bounds, and contracting with colocated checks charges at most
+\[
+ \frac{(V-j)(a+\eta+w_P)+j((m-1)\log Q+w_P)+V(m-1)}{R},
+ \qquad j=\sum_o j_o\le lV .
+\]
+The frozen wire maps are local and common to the expansion. Since $a\ge0$, this is at most $N[a+\eta+w_P+l(m-1)\log Q+(m-1)]$.
+
+All exterior positions lie in a fixed bounded region for the parameters already chosen. Move them by at most $\rho$ to a fixed finite mesh, preserving their individual legs and the original chamber assignments. Transport increases the uniform bound by at most $2\rho A$, and changes flux by at most $\rho A\,\sigma(\mathbb S^{m-1})$. Mesh tree length is fixed at fixed $\rho$. Adding at most $(t+1)^{R^s}$ tables now costs $O_\rho(R^s\log(t+1))=o(N)$. The total leg bits, finite chambers, nonzero signed support and absolute error meet the flux lemma. Dividing by $N$ and sending $R$ to infinity leaves an $O(\rho)$ loss with coefficient independent of $\rho$. Send $\rho$ to zero and then $\eta$ to zero. The probe lengths cancel.
+\end{proof}
+
+\section{From overlap to a finite bound}
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Take the base target $T_0=Y^{\otimes n}$. For a uniform dual word $v$ multiply each basis symbol by the corresponding additive character, using the field trace to the prime field and summing over copies. Their product at word $z$ equals the character of the pairing with $v$. The average kills $z$ outside the code, since a nonzero pairing can be multiplied by a field scalar to give nonzero trace. A subsequent uniform translation by a codeword averages all surviving entries. Thus the expectation of these local unitaries is the orthogonal projection onto $\C T_0$.
+
+On $b$ independent copies of this operation scale $X^{\otimes b}$ so its projection is $T_0^{\otimes b}$. Each sample has norm $F^{-b/2}\|T_0^{\otimes b}\|_F$. The squared relative error of the mean of $K$ independent samples has expectation $(F^{-b}-1)/K$. For $K=\lceil\epsilon^{-2}F^{-b}\rceil$ take a realization $Z$ with relative error at most $\epsilon$. Invertible local maps and nonzero scaling preserve the values, so
+\[
+ \PP_m(Z)\le b\PP_m(X)+\Delta_m\log K .
+\]
+Apply Lemma~\ref{approx} with $nb$ copies and divide by $b$. For fixed $\epsilon,l$ let $b\to\infty$. Then $(\log K)/b\to\log(1/F)$ and the fixed overhead vanishes. Let $\epsilon,l$ decrease to zero with $\log(1+3\epsilon)<l$. We obtain
+\[
+ W_m n\log q\le\PP_m(X)+\Delta_m\log(1/F).
+\]
+The placement bound gives \eqref{finiteeq}. Dividing by $n\log q$ at fixed $F_0$ proves the variable-capacity lower bound in Theorem~\ref{main}.
+\end{proof}
+
+\section{Exact upper bound and limit}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For an ordinary spectral point let $H=\log\varphi$. Denote its terminal images by $y_i$ and their diameter by $d_*$. The common binary label has value one, so $1\le(m-1)d_*$. In a complete geodesic spectral extension minimize $f(z)=m^{-1}\sum_i d(z,y_i)^2$. The midpoint inequality makes a minimizing sequence Cauchy. For the minimizer, applying strong convexity along the segment to $y$ and taking the initial parameter to zero gives $f(y)\ge f(z)+d(z,y)^2$. Sum over $y=y_i$ to obtain
+\[
+ m\sum_i d(z,y_i)^2\le\sum_{i<j}d(y_i,y_j)^2\le p d_*^2 .
+\]
+At $z$ the entire tensor has zero value. Transport its indices and apply Cauchy--Schwarz to get $H(Y)\le\sqrt p\,d_*\log q$.
+
+Let $k$ be a positive integer and $b=\lfloor k\sqrt p\log q\rfloor+1$. Write $U$ for the all-party direct sum of $p$ alternatives, each a single edge of dimension $2^b$ and trivial factors elsewhere. At every spectral point,
+$H(U)\ge bd_*> kH(Y)$. Comparison supplies an integer $K_k$ independent of $t$ such that
+\[
+ Y^{\otimes kt}\preceq\bigoplus_{1}^{K_k} U^{\otimes t}.
+\]
+Expand the right side by edge sequences. Group by the $p$ edge multiplicities. Each of at most $(t+1)^p$ types has product edge cost $bt$ and at most $K_k p^t$ identical copies after local reordering. A direct sum of identical copies is their common tensor times a shared copy label, supplied on a star at cost at most $(m-1)\log(K_k p^t)$. Restrict the comparison maps to each type's local summands and sum their images. This realizes one branch per type without paying a label across types.
+
+For $n$ copies use $t=\lceil n/k\rceil$ and pin surplus copies to nonzero product-basis coefficients. At fixed $k$, the branch count is polynomial, and the limiting upper cost is at most
+$(b+(m-1)\log p)/(k\log q)$. Send $k$ to infinity. This construction is exact.
+
+Finally let $J$ count the positive $G_i$. The sum of positive parts differs from the top half sum by at most
+$|J-r|^{1/2}(\sum_i G_i^2)^{1/2}$. Its expected absolute difference is at most $(m/4)^{1/4}\sqrt m$ by Cauchy--Schwarz and the binomial variance. Since $\E(G_i)_+=1/\sqrt{2\pi}$, both $W_m/(m-1)$ and $\sqrt p/(m-1)$ tend to $1/\sqrt2$.
+\end{proof}
+
+\section{Finite checks and scope}
+For $m=4$ over $\F_3$ use $(a,b,a+b,a+2b)$. The code is self-dual. With side two and no probes there are 16 blocks, 47 checks, 64 internal edges and 124 external slots. Each reading takes 62 inputs. The accompanying script checks full rank 126 in all 24 coordinate orders for the identity and 16 seeded twists. Repeating an input instead of the last one reduces the final rank to 125. A separate two-edge example averages 64 signed permutations and obtains the predicted mean square 198, compared with 165 without signs.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$m$ & $W_m/(m-1)$ & $\sqrt p/(m-1)$\\
+\midrule
+4 & 0.783653 & 0.816497\\
+16 & 0.718605 & 0.730297\\
+128 & 0.708322 & 0.709885\\
+512 & 0.707405 & 0.707798\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are illustrative quadratures and rounded bounds. Conditioning on the median $Z$ of the other $m-1$ observations gives $W_m=m\sqrt\pi\,\E\phi(Z)$, where $\phi$ is the standard normal density. The table does not determine the four-party optimum.
+
+The Lean supplement verifies parts of the argument, including the sweep, discrete flux accounting and a conditional network inequality. It assumes finite network data, the analytic boundary comparison and orbit and spectral estimates. It does not formally verify either theorem in full.
+
+\paragraph{Contributions.}
+The author directed the investigation and requested the formal verification effort. OpenAI language models generated the candidate construction and much of the mathematical argument, implementation and manuscript. Automated checks and AI-assisted review do not constitute peer review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{atg} OpenAI. \emph{Arithmetic tensor geometry}. Preprint, December 2026. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Source at commit \texttt{d8a83e95f278}}. See Spectral comparison and scalar extension, Flat diagonal law, Euclidean flats for modular comparison, Boundary flux, Testing an upper bound by wires, Correlation with shared labels, and Appendix A.
+\bibitem{diao} Z. Diao. \emph{The Tensor Spectrum of Stabilizer States and the Failure of Cancellation}. \href{https://hexagonmath.org/2612.01744v1}{Hexagon 2612.01744v1}, 2026.
+\bibitem{feng} P. Feng. \emph{Arithmetic Tensor Geometry and the Cost of Sharing Information}. \href{https://arxiv.org/abs/2612.21913}{arXiv:2612.21913}, 2026.
+\bibitem{zhou} H. Zhou. \emph{Asymptotic Spectral Geometry and the Complexity of Tensors}. \href{https://arxiv.org/abs/2611.38525}{arXiv:2611.38525}, 2026.
+\end{thebibliography}
+\end{document}
+

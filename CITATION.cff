@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the DOI below."
+type: software
+title: "Coherent sums of pairwise resources for half-rate linear MDS tensors"
+authors:
+  - family-names: Wang
+    given-names: Zhonghan
+version: "1.0.0"
+date-released: 2026-12-17
+doi: "10.5281/zenodo.25302557"
+repository-code: "https://github.com/Wangzhonghan311/mds-tensors"
+preferred-citation:
+  type: unpublished
+  title: "Coherent sums of pairwise resources for half-rate linear MDS tensors"
+  authors:
+    - family-names: Wang
+      given-names: Zhonghan
+  year: 2026
+  doi: "10.5281/zenodo.25302557"
