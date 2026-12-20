@@ -2,7 +2,13 @@
 
 **Zhonghan Wang · Preprint v1.0.0 · 17 December 2026**
 
-[Paper (PDF)](Wang_MDS_v1.0.0.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25302557) · [Source](src/main.tex)
+[Paper (PDF)](mds-tensors-author-revision.pdf) · [Source](src/main.tex)
+
+[Zenodo](https://doi.org/10.5281/zenodo.25302557) · [Lean 4 source](https://github.com/Wangzhonghan311/mds-tensors/tree/0ce9b94d2a98ab10033b919104a8a098a6637f1f) · [Palomar record](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000301&version=1)
+
+The seven formalized results concern cancellation across three balanced cuts in the four-party case. The exact optimum for variable capacities remains open.
+
+On 20 December 2026 the author attribution was clarified. The mathematical results, proofs and verification code are unchanged. [Original release](https://github.com/Wangzhonghan311/mds-tensors/releases/tag/v1.0.0).
 
 How much can one save by changing the pairwise resource dimensions between terms of a coherent sum? We consider linear [m, m/2] maximum distance separable codes, subexponentially many terms in the number of copies, and a fixed positive squared fidelity threshold. Cost is the largest sum of base-two logarithms of edge dimensions in any one term.
 
@@ -26,6 +32,6 @@ The [Lean supplement](lean/README.md) uses Lean 4.37.0-rc2 and no mathlib. For t
 
 ## Contribution and reuse
 
-The author directed the investigation and requested formal verification. OpenAI language models generated the candidate construction and much of the mathematical argument, implementation and manuscript. AI-assisted checks are not peer review.
+Zhonghan Wang directed the investigation, requested formal verification and checked the derivations of the fixed- and variable-capacity bounds, including their use of external results. He takes responsibility for the results. OpenAI language models proposed the candidate construction and contributed to the mathematical argument, implementation and drafting of the manuscript. This preprint has not been peer reviewed.
 
 The paper and original documentation are licensed under CC BY 4.0. The original code is licensed under Apache-2.0. See [LICENSE](LICENSE).
